@@ -15,7 +15,7 @@ func generatePassword(length int, chars string) ([]byte, error) {
 
 	password := make([]byte, length)
 
-	for i := 0; i < length; i++ {
+	for i := range length {
 		num, err := rand.Int(rand.Reader, big.NewInt(int64(len(chars))))
 		if err != nil {
 			return nil, err

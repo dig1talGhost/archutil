@@ -7,8 +7,7 @@ import (
 
 	_ "embed"
 
-	"github.com/charmbracelet/huh"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/huh/v2"
 	"github.com/muesli/termenv"
 	"github.com/rivo/uniseg"
 )
@@ -36,9 +35,6 @@ func Pager() {
 		glyphOptions[i] = huh.NewOption(title, g)
 	}
 
-	theme := huh.ThemeCatppuccin()
-	theme.Focused.Base.Border(lipgloss.HiddenBorder())
-
 	_ = huh.NewForm(
 		huh.NewGroup(
 			huh.NewSelect[Glyph]().
@@ -49,7 +45,7 @@ func Pager() {
 				Height(20),
 			huh.NewNote(),
 		),
-	).WithTheme(theme).Run()
+	).Run()
 
 	termenv.Copy(selected.Icon)
 	fmt.Println(selected.Icon)

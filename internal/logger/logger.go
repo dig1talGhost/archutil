@@ -3,7 +3,7 @@ package logger
 import (
 	"os"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 var Standard = log.NewWithOptions(os.Stderr, log.Options{
