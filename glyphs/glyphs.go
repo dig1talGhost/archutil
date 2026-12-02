@@ -49,6 +49,4 @@ func Pager() {
 
 	termenv.Copy(selected.Icon)
 	fmt.Println(selected.Icon)
-
-	termenv.DefaultOutput().ClearScreen()
 }

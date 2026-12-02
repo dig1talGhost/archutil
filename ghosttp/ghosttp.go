@@ -11,8 +11,8 @@ import (
 
 	"charm.land/huh/v2"
 	"charm.land/lipgloss/v2/tree"
-	"github.com/dig1talGhost/archutil/internal/logger"
-	"github.com/dig1talGhost/archutil/internal/styles"
+	"github.com/dig1talGhost/archutil/styles"
+	"github.com/nsymx/scoopbucket/termenv"
 )
 
 // HTTP service status message
@@ -23,7 +23,6 @@ var (
 )
 
 func makeServeTree(path string) {
-
 	t := tree.Root(styles.TreeRootStyle.Render(serviceServeMsg)).
 		Child(
 			tree.New().
@@ -33,7 +32,6 @@ func makeServeTree(path string) {
 }
 
 func makeAddrTree() {
-
 	t := tree.Root(styles.TreeRootStyle.Render(serviceAddrMsg)).
 		Child(
 			tree.New().
@@ -43,7 +41,6 @@ func makeAddrTree() {
 }
 
 func getWebsitePath() (string, error) {
-
 	var dirPath string
 
 	form := huh.NewForm(
@@ -74,10 +71,9 @@ func getWebsitePath() (string, error) {
 }
 
 func Serve() {
-
 	dirPath, err := getWebsitePath()
 	if err != nil {
-		logger.TimeStamped.Error("Failed to get directory path")
+		termenv.StandardLogger.Error("Failed to get directory path")
 		return
 	}
 
@@ -96,7 +92,6 @@ func Serve() {
 	signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
 
 	go func() {
-
 		makeServeTree(dirPath)
 		fmt.Println()
 
@@ -106,7 +101,7 @@ func Serve() {
 		fmt.Println(styles.LegendStyle.Render("[CTRL + C to stop server]"))
 
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			logger.TimeStamped.Fatal(":: Listen / Serve error...")
+			termenv.StandardLogger.Fatal(":: Listen / Serve error...")
 		}
 	}()
 
@@ -116,8 +111,8 @@ func Serve() {
 	defer cancel()
 
 	if err := srv.Shutdown(ctx); err != nil {
-		logger.TimeStamped.Fatal(":: Failed to terminate server...")
+		termenv.StandardLogger.Fatal(":: Failed to terminate server...")
 	}
 
-	logger.TimeStamped.Info(":: Server terminated successfully!")
+	termenv.StandardLogger.Info(":: Server terminated successfully!")
 }

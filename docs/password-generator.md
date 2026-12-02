@@ -5,7 +5,7 @@ abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()
 ```
 
 By default, a 16 characters password will be generated, but one can modify \
-the number of characters to be generated in the function `Gen()`
+the number of characters to be generated in the function `Gen()`:
 
 ```go
 func Gen() {

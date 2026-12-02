@@ -43,9 +43,8 @@ type model struct {
 	cancelled  bool
 }
 
-func Latest() {
-
-	downloads, err := downloadsDir()
+func Start() {
+	downloads, err := resolveDownloadsDir()
 	if err != nil {
 		fmt.Println("error:", err)
 		os.Exit(1)
@@ -54,10 +53,10 @@ func Latest() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	m := newModel(cancel)
+	m := initProgressModel(cancel)
 	p := tea.NewProgram(m)
 
-	go downloadFiles(ctx, p, downloads)
+	go fetchAllFiles(ctx, p, downloads)
 
 	if _, err := p.Run(); err != nil {
 		fmt.Println("error:", err)
@@ -65,36 +64,36 @@ func Latest() {
 	}
 }
 
-func newModel(cancel context.CancelFunc) model {
-
+func initProgressModel(cancel context.CancelFunc) model {
 	m := model{
 		bars:       make([]progress.Model, len(files)),
 		downloaded: make([]int64, len(files)),
 		totalBytes: make([]int64, len(files)),
 		cancel:     cancel,
 	}
+
 	for i := range m.bars {
 		m.bars[i] = progress.New(
 			progress.WithDefaultBlend(),
 			progress.WithWidth(progressBarWidth),
 		)
 	}
+
 	return m
 }
 
-func downloadFiles(ctx context.Context, p *tea.Program, downloadDir string) {
-
+func fetchAllFiles(ctx context.Context, p *tea.Program, downloadDir string) {
 	for i, name := range files {
 		if err := download(ctx, p, i, mirror+name, filepath.Join(downloadDir, name)); err != nil {
 			p.Send(doneMsg{err: err})
 			return
 		}
 	}
+
 	p.Send(doneMsg{})
 }
 
-func downloadsDir() (string, error) {
-
+func resolveDownloadsDir() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
@@ -102,17 +101,18 @@ func downloadsDir() (string, error) {
 
 	dir := filepath.Join(home, "Downloads")
 	info, err := os.Stat(dir)
+
 	if err != nil {
 		return "", fmt.Errorf("%s does not exist", dir)
 	}
 	if !info.IsDir() {
 		return "", fmt.Errorf("%s exists but is not a directory", dir)
 	}
+
 	return dir, nil
 }
 
 func download(ctx context.Context, p *tea.Program, index int, url, dest string) error {
-
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return err

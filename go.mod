@@ -7,13 +7,13 @@ require (
 	charm.land/bubbletea/v2 v2.2.0
 	charm.land/huh/v2 v2.0.3
 	charm.land/lipgloss/v2 v2.1.1
-	charm.land/log/v2 v2.0.1
 	github.com/muesli/termenv v0.16.0
 	github.com/nsymx/scoopbucket v0.0.0-20261201233956-9c15f018e637
 	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
 )
 
 require (
+	charm.land/log/v2 v2.0.1 // indirect
 	github.com/atotto/clipboard v0.1.4 // indirect
 	github.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect
 	github.com/catppuccin/go v0.3.0 // indirect

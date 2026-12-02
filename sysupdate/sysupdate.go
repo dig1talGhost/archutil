@@ -5,7 +5,7 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/dig1talGhost/archutil/internal/styles"
+	"github.com/dig1talGhost/archutil/styles"
 	"github.com/nsymx/scoopbucket/termenv"
 )
 
@@ -17,7 +17,8 @@ func UpdateArch() {
 
 	err := cmd.Run()
 	if err != nil {
-		fmt.Println(styles.ErrorStyle.Render("ERROR:"), "failed to run system upgrade", err)
+		fmt.Println(styles.ErrorStyle.Render("ERROR:"), "failed to run system upgrade")
+		return
 	}
 }
 
@@ -26,7 +27,7 @@ func UserPrompt() {
 	if !PromptTrue {
 		fmt.Println(styles.ErrorStyle.Render("ERROR:"), "aborted by the user")
 		return
-	} else {
-		UpdateArch()
 	}
+
+	UpdateArch()
 }

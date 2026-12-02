@@ -5,14 +5,13 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/dig1talGhost/archutil/internal/styles"
-	"github.com/dig1talGhost/archutil/internal/terminal"
+	"github.com/dig1talGhost/archutil/styles"
+	"github.com/nsymx/scoopbucket/termenv"
 )
 
 const defaultChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()"
 
 func generatePassword(length int, chars string) ([]byte, error) {
-
 	password := make([]byte, length)
 
 	for i := range length {
@@ -26,7 +25,6 @@ func generatePassword(length int, chars string) ([]byte, error) {
 }
 
 func Gen() {
-
 	passwordLength := 16
 	password, err := generatePassword(passwordLength, defaultChars)
 
@@ -37,13 +35,12 @@ func Gen() {
 	}
 
 	defer func() {
-
 		for i := range password {
 			password[i] = 0
 		}
 	}()
 
-	terminal.ClearScreen()
+	termenv.ClearScreen()
 
 	fmt.Println()
 	fmt.Println(styles.LegendStyleBold.Render("Password:"), styles.CommonStyle.Render(string(password)))
