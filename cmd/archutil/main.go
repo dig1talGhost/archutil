@@ -57,7 +57,7 @@ func ini() {
 
 		err := form.Run()
 		if err != nil {
-			termenv.StandardLogger.Fatalf("Error: %v", err)
+			termenv.StandardLogger.Fatalf("Error while rendering form: %v", err)
 		}
 
 		switch choice {
