@@ -9,7 +9,7 @@ the number of characters to be generated in the fucntion `Gen()`
 
 ```go
 func Gen() {
-	passwordLength := 16
+    passwordLength := 16
     password, err := generatePassword(passwordLength, defaultChars)
 }
 ```
