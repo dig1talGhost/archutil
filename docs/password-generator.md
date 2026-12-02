@@ -1,5 +1,7 @@
 # Password generator
-Generate a random 16 characters password by default using the following characters:
+Generate a random password using the following characters:
 ```go
 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()
 ```
+
+By default, a 16 characters password will be generated.
