@@ -10,7 +10,8 @@ import (
 )
 
 func UpdateArch() {
-	cmd := exec.Command("sudo", "pacman", "-Syu", "--noconfirm")
+	cmd := exec.Command("sudo", "pacman", "-Syu")
+	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
