@@ -1,6 +1,6 @@
 module github.com/dig1talGhost/archutil
 
-go 1.27.0
+go 1.27.3
 
 require (
 	charm.land/bubbles/v2 v2.2.2
@@ -9,6 +9,7 @@ require (
 	charm.land/lipgloss/v2 v2.1.1
 	charm.land/log/v2 v2.0.1
 	github.com/muesli/termenv v0.16.0
+	github.com/nsymx/scoopbucket v0.0.0-20261201233956-9c15f018e637
 	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
 )
 

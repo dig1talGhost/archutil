@@ -13,6 +13,7 @@ import (
 	"github.com/dig1talGhost/archutil/internal/styles"
 	"github.com/dig1talGhost/archutil/internal/terminal"
 	"github.com/dig1talGhost/archutil/password_generator"
+	"github.com/dig1talGhost/archutil/sysupdate"
 )
 
 func Menu() {
@@ -27,10 +28,11 @@ func Menu() {
 					Title("Main Menu").
 					Description("Choose an option to execute, or exit the program.").
 					Options(
-						huh.NewOption("Initiate local HTTP server", "opt1"),
-						huh.NewOption("Get latest archiso and sig", "opt2"),
-						huh.NewOption("Glyphs menu", "opt3"),
-						huh.NewOption("Password generator", "opt4"),
+						huh.NewOption("Run full system update", "opt1"),
+						huh.NewOption("Initiate local HTTP server", "opt2"),
+						huh.NewOption("Get latest archiso and sig", "opt3"),
+						huh.NewOption("Glyphs menu", "opt4"),
+						huh.NewOption("Password generator", "opt5"),
 						huh.NewOption("Exit", "exit"),
 					).
 					Value(&choice),
@@ -44,12 +46,14 @@ func Menu() {
 
 		switch choice {
 		case "opt1":
-			ghosttp.Serve()
+			sysupdate.UserPrompt()
 		case "opt2":
-			getarch.Latest()
+			ghosttp.Serve()
 		case "opt3":
-			glyphs.Pager()
+			getarch.Latest()
 		case "opt4":
+			glyphs.Pager()
+		case "opt5":
 			password_generator.Gen()
 		case "exit":
 			fmt.Println(styles.CommonStyle.Render("\nExiting..."))
