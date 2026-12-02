@@ -1,5 +1,5 @@
 # getarch
-Get the latest [Archlinux](https://archlinux.org) iso and it's signature using [charm's progress bar](https://github.com/charmbracelet/bubbletea/tree/main/examples/progress-animated).
+Get the latest [Archlinux](https://archlinux.org) iso and its signature using [charm's progress bar](https://github.com/charmbracelet/bubbletea/tree/main/examples/progress-animated).
 
 By default, the application uses `https://mirror.quantum5.ca/archlinux/iso/latest/` as mirror, \
 but you can easily change it by changing the url in [`getarch.go`](https://github.com/dig1talGhost/archutil/blob/main/getarch/getarch.go):

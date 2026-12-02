@@ -36,4 +36,4 @@ Use `make help` from the project's root to see all available commands. \
 
 > This section needs expansion.
 
-Please read the [Documentation](archutil/docs) to learn more about each feature / menu options. 
+Please read the [Documentation](docs) to learn more about each feature / menu options. 
