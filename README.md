@@ -2,10 +2,10 @@
 Simple TUI application to run linux utilities with style.
 
 ## Requirements
-- System: [Archlinux](https://archlinux.org) 
-- Architecture: `amd64`
-- Minimum [`Go`](https://go.dev) version: `1.27.0` 
-
+- Operating system: Linux
+- Architecture:     amd64 / x86_64
+- Go version:       At least version 1.27.0
+ 
 ## Installation
 Use `curl` to download, verify and install the binary:
 ```bash
