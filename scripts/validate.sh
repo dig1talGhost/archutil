@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 
-# Script to do general maintenance on a go module.
-# Make sure to run this script from project's root
-
 BLUE='\033[0;34m'
 RED='\033[0;31m'
 NC='\033[0m'
