@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-#######################
-##### maintenance #####
-#######################
-
 # Script to do general maintenance on a go module.
 # Make sure to run this script from project's root
 
