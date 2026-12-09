@@ -1,11 +1,11 @@
-.PHONY: help build install maintenance clean bump-version
+.PHONY: help build install validate update clean bump-version
 
 BINARY_NAME := archutil
 GO := go
 GOFLAGS := -v
 VERSION ?= $(shell cat .version 2>/dev/null || echo "latest")
 BUILD_DIR := ./bin
-MODULE_MAINTENANCE_SCRIPT := ./scripts/maintenance.sh
+VALIDATION_SCRIPT := ./scripts/validate.sh
 CLEANUP_SCRIPT := ./scripts/cleanup.sh
 
 help:
@@ -14,7 +14,8 @@ help:
 	@echo "  make help          - Display this message"
 	@echo "  make build         - Build the binary"
 	@echo "  make install       - Install to GOBIN or GOPATH/bin"
-	@echo "  make maintenance   - Run module maintenance script"
+	@echo "  make validate      - Run some checks"
+	@echo "  make update        - Update module dependencies"
 	@echo "  make clean         - Remove build artifacts"
 	@echo "  make bump-version  - Automatic versioning, creates a new version"
 	
@@ -27,8 +28,13 @@ install:
 	@echo ":: Installing $(BINARY_NAME)..."
 	$(GO) install $(GOFLAGS) -ldflags="-X main.version=$(VERSION)" ./cmd/$(BINARY_NAME)
 
-maintenance:
-	@bash -c $(MODULE_MAINTENANCE_SCRIPT)
+validate:
+	@bash -c $(VALIDATION_SCRIPT)
+
+update:
+	@echo ":: Updating module dependencies..."
+	$(GO) get -u ./...
+	$(GO) mod tidy
 
 clean:
 	@echo ":: Cleaning build artifacts..."
