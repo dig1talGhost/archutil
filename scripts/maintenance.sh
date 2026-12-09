@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -e
 
 #######################
 ##### maintenance #####
@@ -29,14 +28,14 @@ validate_license() {
 	logger_info "Validating LICENSE..."
 
 	if ! command -v "go-licenses" >/dev/null 2>&1; then
-		logger_error "go-licenses not installed, please run pacman -Syu go-license and re-run maintenance."
-		exit 1
-	else
-		go-licenses check ./... \
-			--disallowed_types=forbidden,restricted \
-			--ignore=golang.org/x/sys
-		echo ""
+		go install github.com/google/go-licenses/v2@latest
 	fi
+
+	go-licenses check ./... \
+		--disallowed_types=forbidden,restricted \
+		--ignore=golang.org/x/sys
+
+	echo ""
 }
 
 if [[ ! -f "./go.mod" ]]; then
