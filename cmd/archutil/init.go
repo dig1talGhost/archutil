@@ -12,7 +12,7 @@ import (
 	"github.com/dig1talGhost/archutil/password_generator"
 	"github.com/dig1talGhost/archutil/styles"
 	"github.com/dig1talGhost/archutil/sysupdate"
-	"github.com/nsymx/scoopbucket/termenv"
+	"github.com/dig1talGhost/goasis/termenv"
 )
 
 func ini() {

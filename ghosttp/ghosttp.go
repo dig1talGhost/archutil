@@ -12,7 +12,7 @@ import (
 	"charm.land/huh/v2"
 	"charm.land/lipgloss/v2/tree"
 	"github.com/dig1talGhost/archutil/styles"
-	"github.com/nsymx/scoopbucket/termenv"
+	"github.com/dig1talGhost/goasis/termenv"
 )
 
 // HTTP service status message

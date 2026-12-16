@@ -1,6 +1,6 @@
 package main
 
-import "github.com/nsymx/scoopbucket/termenv"
+import "github.com/dig1talGhost/goasis/termenv"
 
 var (
 	mainTitle = "󰣇 archutil"

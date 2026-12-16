@@ -6,7 +6,7 @@ import (
 	"os/exec"
 
 	"github.com/dig1talGhost/archutil/styles"
-	"github.com/nsymx/scoopbucket/termenv"
+	"github.com/dig1talGhost/goasis/termenv"
 )
 
 func UpdateArch() {

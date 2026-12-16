@@ -1,14 +1,14 @@
 module github.com/dig1talGhost/archutil
 
-go 1.27.3
+go 1.27.5
 
 require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.3.0
 	charm.land/huh/v2 v2.0.3
 	charm.land/lipgloss/v2 v2.1.1
+	github.com/dig1talGhost/goasis v0.0.0-20261216004616-e4e5831cb487
 	github.com/muesli/termenv v0.16.0
-	github.com/nsymx/scoopbucket v0.1.2
 	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
 )
 
