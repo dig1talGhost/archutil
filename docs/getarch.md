@@ -16,4 +16,4 @@ const (
 
 Visit [https://archlinux.org/download/](https://archlinux.org/download/) to learn more about downloading/verifying the `archiso`.
 
-<img src="github.com/dig1talGhost/archutil/assets/screenshots/scr-2.png"/>
+<img src="https://github.com/dig1talGhost/archutil/blob/main/assets/screenshots/scr-2.png"/>
