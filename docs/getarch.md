@@ -15,3 +15,5 @@ const (
 > - Use `gpg --verify` to verify the signature, once downloaded.
 
 Visit [https://archlinux.org/download/](https://archlinux.org/download/) to learn more about downloading/verifying the `archiso`.
+
+<img src="github.com/dig1talGhost/archutil/assets/screenshots/scr-2.png"/>
